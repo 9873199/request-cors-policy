@@ -1,0 +1,20 @@
+CORS request policy raised an exception for origin 'https://one.example' and method 'GET'
+Traceback (most recent call last):
+  File "D:\hc\userFeedback\cache\complete-selected21-20261201-r1\evaluation\12872\replay-source\src\corsheaders\middleware.py", line 615, in _call_policy
+    result = self._invoke_policy(policy, context, request)
+  File "D:\hc\userFeedback\cache\complete-selected21-20261201-r1\evaluation\12872\replay-source\src\corsheaders\middleware.py", line 729, in _invoke_policy
+    return policy(value)
+  File "D:\hc\userFeedback\cache\complete-selected21-20261201-r1\evaluation\12872\cors_contract.py", line 41, in fail
+    def fail(ctx):raise RuntimeError('offline-policy-failure')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: offline-policy-failure
+CORS request policy raised an exception for origin 'https://one.example' and method 'GET'
+Traceback (most recent call last):
+  File "D:\hc\userFeedback\cache\complete-selected21-20261201-r1\evaluation\12872\replay-source\src\corsheaders\middleware.py", line 641, in _acall_policy
+    result = self._invoke_policy(policy, context, request)
+  File "D:\hc\userFeedback\cache\complete-selected21-20261201-r1\evaluation\12872\replay-source\src\corsheaders\middleware.py", line 729, in _invoke_policy
+    return policy(value)
+  File "D:\hc\userFeedback\cache\complete-selected21-20261201-r1\evaluation\12872\cors_contract.py", line 41, in fail
+    def fail(ctx):raise RuntimeError('offline-policy-failure')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: offline-policy-failure

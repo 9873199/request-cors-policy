@@ -1,0 +1,335 @@
+{
+  "passed": 45,
+  "failed": 4,
+  "checks": [
+    {
+      "name": "sync allowed origin",
+      "actual": "*",
+      "expected": "https://one.example",
+      "passed": false
+    },
+    {
+      "name": "sync narrow methods",
+      "actual": "GET",
+      "expected": "GET",
+      "passed": true
+    },
+    {
+      "name": "sync narrow headers",
+      "actual": "x-a",
+      "expected": "x-a",
+      "passed": true
+    },
+    {
+      "name": "sync credential denial",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "sync dedup input",
+      "actual": [
+        [
+          "https://one.example",
+          [
+            "x-a"
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "https://one.example",
+          [
+            "x-a"
+          ]
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "sync deny method",
+      "actual": {},
+      "expected": {},
+      "passed": true
+    },
+    {
+      "name": "sync vary method",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "sync deny extra header",
+      "actual": {},
+      "expected": {},
+      "passed": true
+    },
+    {
+      "name": "sync vary extra header",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "sync deny space method",
+      "actual": {},
+      "expected": {},
+      "passed": true
+    },
+    {
+      "name": "sync vary space method",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "sync deny header delimiter",
+      "actual": {},
+      "expected": {},
+      "passed": true
+    },
+    {
+      "name": "sync vary header delimiter",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "sync deny userinfo",
+      "actual": {},
+      "expected": {},
+      "passed": true
+    },
+    {
+      "name": "sync vary userinfo",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "sync deny path",
+      "actual": {},
+      "expected": {},
+      "passed": true
+    },
+    {
+      "name": "sync vary path",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "sync deny multiple",
+      "actual": {},
+      "expected": {},
+      "passed": true
+    },
+    {
+      "name": "sync vary multiple",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "sync empty requested headers",
+      "actual": "*",
+      "expected": "https://one.example",
+      "passed": false
+    },
+    {
+      "name": "sync callback fail closed",
+      "actual": {},
+      "expected": {},
+      "passed": true
+    },
+    {
+      "name": "sync callback exception retained",
+      "actual": "offline-policy-failure",
+      "expected": "offline-policy-failure",
+      "passed": true
+    },
+    {
+      "name": "sync static envelope",
+      "actual": {},
+      "expected": {},
+      "passed": true
+    },
+    {
+      "name": "sync actual credentials",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "async allowed origin",
+      "actual": "*",
+      "expected": "https://one.example",
+      "passed": false
+    },
+    {
+      "name": "async narrow methods",
+      "actual": "GET",
+      "expected": "GET",
+      "passed": true
+    },
+    {
+      "name": "async narrow headers",
+      "actual": "x-a",
+      "expected": "x-a",
+      "passed": true
+    },
+    {
+      "name": "async credential denial",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "async dedup input",
+      "actual": [
+        [
+          "https://one.example",
+          [
+            "x-a"
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "https://one.example",
+          [
+            "x-a"
+          ]
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "async deny method",
+      "actual": {},
+      "expected": {},
+      "passed": true
+    },
+    {
+      "name": "async vary method",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "async deny extra header",
+      "actual": {},
+      "expected": {},
+      "passed": true
+    },
+    {
+      "name": "async vary extra header",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "async deny space method",
+      "actual": {},
+      "expected": {},
+      "passed": true
+    },
+    {
+      "name": "async vary space method",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "async deny header delimiter",
+      "actual": {},
+      "expected": {},
+      "passed": true
+    },
+    {
+      "name": "async vary header delimiter",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "async deny userinfo",
+      "actual": {},
+      "expected": {},
+      "passed": true
+    },
+    {
+      "name": "async vary userinfo",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "async deny path",
+      "actual": {},
+      "expected": {},
+      "passed": true
+    },
+    {
+      "name": "async vary path",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "async deny multiple",
+      "actual": {},
+      "expected": {},
+      "passed": true
+    },
+    {
+      "name": "async vary multiple",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "async empty requested headers",
+      "actual": "*",
+      "expected": "https://one.example",
+      "passed": false
+    },
+    {
+      "name": "async callback fail closed",
+      "actual": {},
+      "expected": {},
+      "passed": true
+    },
+    {
+      "name": "async callback exception retained",
+      "actual": "offline-policy-failure",
+      "expected": "offline-policy-failure",
+      "passed": true
+    },
+    {
+      "name": "async static envelope",
+      "actual": {},
+      "expected": {},
+      "passed": true
+    },
+    {
+      "name": "async actual credentials",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "concurrent independent headers",
+      "actual": [
+        "x-a",
+        "x-b"
+      ],
+      "expected": [
+        "x-a",
+        "x-b"
+      ],
+      "passed": true
+    }
+  ],
+  "network_accessed": false
+}

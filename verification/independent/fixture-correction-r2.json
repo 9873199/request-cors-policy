@@ -1,0 +1,6 @@
+{
+  "old_sha256": "0ad11cd0e94a2b3ffc0d747d60f81d988b859c7c48f014c8f62b94c0a0cace6a",
+  "new_sha256": "5094a2adc4e18d3edeaf6253bcd62d340435f1f46a22d9a34f4812ec34b5df19",
+  "reason": "With allow-all and policy disallowing credentials, wildcard ACAO is valid. Correct four overstrict expected echo checks only. These four are reviewer errors and are not product defects. Original file and output retained.",
+  "product_unchanged": true
+}

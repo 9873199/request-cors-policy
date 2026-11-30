@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "D:\\hc\\userFeedback\\cache\\security-new15-20261128-r1\\environments\\cors\\venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\hc\\userFeedback\\cache\\complete-selected21-20261201-r1\\evaluation\\12872\\cors_contract.py",
+    "pna",
+    "D:\\hc\\userFeedback\\cache\\complete-selected21-20261201-r1\\evaluation\\12872\\independent\\pna-checks.json"
+  ],
+  "exit_code": 1,
+  "time": 1796074595.3073277
+}

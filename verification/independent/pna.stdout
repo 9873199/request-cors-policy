@@ -1,0 +1,79 @@
+{
+  "passed": 8,
+  "failed": 4,
+  "checks": [
+    {
+      "name": "False private-network all-or-none (False, True)",
+      "actual": true,
+      "expected": false,
+      "passed": false
+    },
+    {
+      "name": "False private-network header (False, True)",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "False private-network all-or-none (True, False)",
+      "actual": true,
+      "expected": false,
+      "passed": false
+    },
+    {
+      "name": "False private-network header (True, False)",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "False private-network all-or-none (True, True)",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "False private-network header (True, True)",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "True private-network all-or-none (False, True)",
+      "actual": true,
+      "expected": false,
+      "passed": false
+    },
+    {
+      "name": "True private-network header (False, True)",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "True private-network all-or-none (True, False)",
+      "actual": true,
+      "expected": false,
+      "passed": false
+    },
+    {
+      "name": "True private-network header (True, False)",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "True private-network all-or-none (True, True)",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "True private-network header (True, True)",
+      "actual": "true",
+      "expected": "true",
+      "passed": true
+    }
+  ],
+  "network_accessed": false
+}

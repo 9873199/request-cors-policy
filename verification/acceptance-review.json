@@ -1,0 +1,24 @@
+{
+  "reviewer": "Codex (AI-assisted)",
+  "score": 3,
+  "regression": "98 passed, 6 subtests passed",
+  "positive_checks": 49,
+  "defects": [
+    {
+      "file": "src/corsheaders/policy.py",
+      "function": "parse_origin",
+      "trigger": "Origin hostname includes a forbidden |, <, or > character; broad static regex and accepting policy configured.",
+      "actual": "Bad origin reaches callback and receives CORS allow headers in both sync and async middleware.",
+      "process_gap": "Origin tests check userinfo/path/multi-value but not forbidden host code points."
+    },
+    {
+      "file": "src/corsheaders/middleware.py",
+      "function": "_decide",
+      "trigger": "Preflight requests Private Network; static configuration or callback declines that permission.",
+      "actual": "ACAO/method/header/max-age still emitted, merely omitting the private-network header; partial success despite explicit all-or-none requirement.",
+      "process_gap": "Existing private-network tests only assert absence of the PNA permission header."
+    }
+  ],
+  "fixture_correction": "Four overstrict wildcard ACAO assertions removed in new reviewer revision; no product penalty for valid wildcard responses.",
+  "scope": "Real synchronous and asynchronous middleware with RequestFactory and concurrent requests. No server or network."
+}

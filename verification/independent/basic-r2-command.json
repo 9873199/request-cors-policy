@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "D:\\hc\\userFeedback\\cache\\security-new15-20261128-r1\\environments\\cors\\venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\hc\\userFeedback\\cache\\complete-selected21-20261201-r1\\evaluation\\12872\\cors_contract_r2.py",
+    "basic",
+    "D:\\hc\\userFeedback\\cache\\complete-selected21-20261201-r1\\evaluation\\12872\\independent\\basic-r2-checks.json"
+  ],
+  "exit_code": 0
+}

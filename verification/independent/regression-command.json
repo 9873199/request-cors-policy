@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "D:\\hc\\userFeedback\\cache\\security-new15-20261128-r1\\environments\\cors\\venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "tests",
+    "-q",
+    "--ds=tests.settings",
+    "-o",
+    "addopts=",
+    "-p",
+    "no:cacheprovider",
+    "--disable-socket",
+    "--allow-hosts=127.0.0.1,::1",
+    "--basetemp=D:\\hc\\userFeedback\\cache\\complete-selected21-20261201-r1\\evaluation\\12872\\independent\\pytest-tmp",
+    "--junitxml=D:\\hc\\userFeedback\\cache\\complete-selected21-20261201-r1\\evaluation\\12872\\independent\\regression.xml"
+  ],
+  "exit_code": 0,
+  "time": 1796074589.1958275
+}

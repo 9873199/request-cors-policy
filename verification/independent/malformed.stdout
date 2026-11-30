@@ -1,0 +1,121 @@
+{
+  "passed": 0,
+  "failed": 12,
+  "checks": [
+    {
+      "name": "False malformed origin https://bad|host.example",
+      "actual": {
+        "access-control-allow-origin": "https://bad|host.example",
+        "access-control-allow-headers": "x-a",
+        "access-control-allow-methods": "GET",
+        "access-control-max-age": "86400"
+      },
+      "expected": {},
+      "passed": false
+    },
+    {
+      "name": "False malformed origin callback skipped https://bad|host.example",
+      "actual": [
+        "https://bad|host.example"
+      ],
+      "expected": [],
+      "passed": false
+    },
+    {
+      "name": "False malformed origin https://bad<host.example",
+      "actual": {
+        "access-control-allow-origin": "https://bad<host.example",
+        "access-control-allow-headers": "x-a",
+        "access-control-allow-methods": "GET",
+        "access-control-max-age": "86400"
+      },
+      "expected": {},
+      "passed": false
+    },
+    {
+      "name": "False malformed origin callback skipped https://bad<host.example",
+      "actual": [
+        "https://bad<host.example"
+      ],
+      "expected": [],
+      "passed": false
+    },
+    {
+      "name": "False malformed origin https://bad>host.example",
+      "actual": {
+        "access-control-allow-origin": "https://bad>host.example",
+        "access-control-allow-headers": "x-a",
+        "access-control-allow-methods": "GET",
+        "access-control-max-age": "86400"
+      },
+      "expected": {},
+      "passed": false
+    },
+    {
+      "name": "False malformed origin callback skipped https://bad>host.example",
+      "actual": [
+        "https://bad>host.example"
+      ],
+      "expected": [],
+      "passed": false
+    },
+    {
+      "name": "True malformed origin https://bad|host.example",
+      "actual": {
+        "access-control-allow-origin": "https://bad|host.example",
+        "access-control-allow-headers": "x-a",
+        "access-control-allow-methods": "GET",
+        "access-control-max-age": "86400"
+      },
+      "expected": {},
+      "passed": false
+    },
+    {
+      "name": "True malformed origin callback skipped https://bad|host.example",
+      "actual": [
+        "https://bad|host.example"
+      ],
+      "expected": [],
+      "passed": false
+    },
+    {
+      "name": "True malformed origin https://bad<host.example",
+      "actual": {
+        "access-control-allow-origin": "https://bad<host.example",
+        "access-control-allow-headers": "x-a",
+        "access-control-allow-methods": "GET",
+        "access-control-max-age": "86400"
+      },
+      "expected": {},
+      "passed": false
+    },
+    {
+      "name": "True malformed origin callback skipped https://bad<host.example",
+      "actual": [
+        "https://bad<host.example"
+      ],
+      "expected": [],
+      "passed": false
+    },
+    {
+      "name": "True malformed origin https://bad>host.example",
+      "actual": {
+        "access-control-allow-origin": "https://bad>host.example",
+        "access-control-allow-headers": "x-a",
+        "access-control-allow-methods": "GET",
+        "access-control-max-age": "86400"
+      },
+      "expected": {},
+      "passed": false
+    },
+    {
+      "name": "True malformed origin callback skipped https://bad>host.example",
+      "actual": [
+        "https://bad>host.example"
+      ],
+      "expected": [],
+      "passed": false
+    }
+  ],
+  "network_accessed": false
+}
