@@ -310,6 +310,45 @@ Refer to:
 * `Local Network Access <https://wicg.github.io/local-network-access/>`__, the W3C Community Draft specification.
 * `Private Network Access: introducing preflights <https://developer.chrome.com/blog/private-network-access-preflight/>`__, a blog post from the Google Chrome team.
 
+``CORS_REQUEST_POLICY: Callable[[CorsRequest], CorsPolicy | None] | None``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+An optional callable that can narrow the CORS configuration for each request.
+It receives a ``corsheaders.policy.CorsRequest`` with the validated, single ``origin``, the preflight ``method``, the deduplicated lowercase request header names in ``headers``, and whether private network access was requested in ``private_network``.
+It can return a ``corsheaders.policy.CorsPolicy`` with ``methods``, ``headers``, ``allow_credentials``, and ``allow_private_network`` values.
+Returning ``None`` rejects the request.
+
+The policy may only narrow the static settings.
+Origins outside ``CORS_ALLOWED_ORIGINS``, ``CORS_ALLOWED_ORIGIN_REGEXES``, or ``CORS_ALLOW_ALL_ORIGINS`` remain rejected, and methods, headers, credentials, and private network access are all intersected with their static settings.
+Preflight requests are allowed only when the policy accepts both the requested method and every requested header.
+
+Example:
+
+.. code-block:: python
+
+    from corsheaders.policy import CorsPolicy
+
+
+    def cors_policy(request):
+        if request.origin == "https://read.example.com":
+            return CorsPolicy(
+                methods=["GET", "HEAD", "OPTIONS"],
+                headers=["accept", "content-type"],
+                allow_credentials=False,
+                allow_private_network=False,
+            )
+        return CorsPolicy(
+            methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+            headers=["accept", "authorization", "content-type"],
+            allow_credentials=True,
+            allow_private_network=True,
+        )
+
+
+    CORS_REQUEST_POLICY = cors_policy
+
+If the policy raises an exception, CORS is rejected for that request and the exception is logged.
+
 CSRF Integration
 ----------------
 

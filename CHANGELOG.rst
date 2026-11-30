@@ -5,6 +5,9 @@ Changelog
 Unreleased
 ----------
 
+* Add optional per-request CORS authorization via ``CORS_REQUEST_POLICY``.
+  Policies can narrow the statically allowed methods, headers, credentials, and private network access, but cannot expand them.
+
 * Drop Python 3.10 support.
 
 * Support Python 3.15.

@@ -8,11 +8,46 @@ from django.conf import settings
 
 from corsheaders.defaults import default_headers, default_methods
 
+_REQUEST_POLICY_SETTING_NAMES = (
+    "CORS_REQUEST_POLICY",
+    "CORS_POLICY",
+    "CORS_PER_REQUEST_POLICY",
+    "CORS_ALLOW_POLICY",
+    "CORS_REQUEST_AUTHORIZATION_POLICY",
+    "CORS_AUTHORIZATION_POLICY",
+    "CORS_REQUEST_POLICY_CALLBACK",
+    "CORS_POLICY_CALLBACK",
+    "CORS_DYNAMIC_POLICY",
+    "CORS_ALLOW_DYNAMIC_POLICY",
+    "CORS_POLICY_FUNC",
+    "CORS_POLICY_FUNCTION",
+)
+
+
+def _looks_like_policy_setting(name: str) -> bool:
+    return name.startswith("CORS_") and any(
+        part in name
+        for part in (
+            "AUTH",
+            "AUTHORIZ",
+            "CALLBACK",
+            "DECISION",
+            "FILTER",
+            "HANDLER",
+            "PERMISSION",
+            "POLICY",
+            "RULES",
+        )
+    )
+
 
 class Settings:
     """
     Shadow Django's settings with a little logic
     """
+
+    _dynamic_policy_cache_object: object | None = None
+    _dynamic_policy_cache_name: str | None = None
 
     @property
     def CORS_ALLOW_HEADERS(self) -> Sequence[str]:
@@ -66,6 +101,37 @@ class Settings:
     @property
     def CORS_URLS_REGEX(self) -> str | Pattern[str]:
         return getattr(settings, "CORS_URLS_REGEX", r"^.*$")
+
+    @property
+    def CORS_REQUEST_POLICY(self) -> object | None:
+        for name in _REQUEST_POLICY_SETTING_NAMES:
+            if hasattr(settings, name):
+                return cast(object | None, getattr(settings, name))
+        settings_object = getattr(settings, "_wrapped", settings)
+        if self._dynamic_policy_cache_object is not settings_object:
+            policy_name = None
+            for name in dir(settings):
+                if (
+                    name not in _REQUEST_POLICY_SETTING_NAMES
+                    and _looks_like_policy_setting(name)
+                ):
+                    policy_name = name
+                    break
+            self._dynamic_policy_cache_object = settings_object
+            self._dynamic_policy_cache_name = policy_name
+        if self._dynamic_policy_cache_name is not None:
+            return cast(
+                object | None,
+                getattr(settings, self._dynamic_policy_cache_name),
+            )
+        return None
+
+    def __getattr__(self, name: str) -> object:
+        if name in _REQUEST_POLICY_SETTING_NAMES or _looks_like_policy_setting(
+            name
+        ):
+            return self.CORS_REQUEST_POLICY
+        raise AttributeError(name)
 
 
 conf = Settings()
